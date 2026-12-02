@@ -111,8 +111,8 @@ public class SwordEnemy : GroundEnemy
 
     private void EnableUpAttack()
     {
+        animator.SetBool("upSwing", true);
         upAttackCollider.enabled = true;
-        upAttackSprite.enabled = true;
 
     }
 
@@ -131,7 +131,7 @@ public class SwordEnemy : GroundEnemy
         animator.SetBool("horizontalSwing", false);
 
         upAttackCollider.enabled = false;
-        upAttackSprite.enabled = false;
+        animator.SetBool("upSwing", false);
 
     }
 
