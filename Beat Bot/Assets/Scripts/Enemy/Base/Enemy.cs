@@ -3,6 +3,9 @@ using FMODUnity;
 
 public class Enemy : MonoBehaviour, IDamageable, IEnemyMovable, ITriggerCheckable
 {
+    // Enemy Animator
+    [SerializeField] protected Animator animator;
+
     // This variable will only be set to true in the GroundEnemy class
     public bool isGroundEnemy = false;
     //Enemy knockback stuff
@@ -35,7 +38,6 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMovable, ITriggerCheckabl
     
 
     /* State Machine Variables */
-
     public EnemyStateMachine StateMachine {get; set;}
     public EnemyIdleState IdleState {get; set;}
     public EnemyChaseState ChaseState {get; set;}
