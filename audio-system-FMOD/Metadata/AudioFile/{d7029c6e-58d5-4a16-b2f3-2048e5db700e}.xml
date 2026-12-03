@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{d7029c6e-58d5-4a16-b2f3-2048e5db700e}">
+		<property name="assetPath">
+			<value>Enemy/ChargeEnemyWindupCorporation.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.69231292517006804</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6770c9b4-b71c-4cd7-ae7d-a72926f99b33}</destination>
+		</relationship>
+	</object>
+</objects>
