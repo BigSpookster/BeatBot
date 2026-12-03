@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{82151011-afbd-426c-bcd8-2057f862c33b}">
+		<property name="name">
+			<value>BossFight</value>
+		</property>
+		<relationship name="folder">
+			<destination>{b8ea3b5d-5360-4f48-952f-62ab1ce47d32}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{23656008-1ec1-4dbc-ac85-a6fa4aa607af}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{23656008-1ec1-4dbc-ac85-a6fa4aa607af}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
