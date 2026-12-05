@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,6 +22,11 @@ public class PlayerCombat : MonoBehaviour
     private Rigidbody2D rb;
     private PlayerMovement movement;
     private WeaponManager weaponManager;
+    public bool IsAttacking => isAttacking;
+    
+    // Rigidbody Constraints
+    private RigidbodyConstraints2D originalConstraints;
+    private bool weapon3A1RightYFrozen = false;
 
     //Weapon 2 Serialize Field Stuff
     [SerializeField] private GameObject weapon2ProjectilePrefab;
@@ -64,6 +70,9 @@ public class PlayerCombat : MonoBehaviour
     //Weapon 3 Ability Stuff
     [SerializeField] private float shieldDuration = 1f;
     [SerializeField] private float shieldCooldown = 5f;
+    [SerializeField] private string shieldLayerName = "Base Layer";
+    [SerializeField] private Animator shieldAnimator;
+    private int shieldLayerIndex;
     private float shieldTimer = 0f;
     private float shieldCooldownTimer = 0f;
     private bool isShieldActive = false;
@@ -82,7 +91,28 @@ public class PlayerCombat : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         weaponManager = GetComponent<WeaponManager>();
         playerStats = FindFirstObjectByType<PlayerStats>();
+
         originalGravityScale = rb.gravityScale;
+        originalConstraints = rb.constraints;
+
+        if (shieldAnimator != null)
+        {
+            shieldLayerIndex = shieldAnimator.GetLayerIndex(shieldLayerName);
+
+            if (shieldLayerIndex == -1)
+            {
+                Debug.LogError("ShieldVisual layer not found!");
+            }
+            else
+            {
+                shieldAnimator.SetLayerWeight(shieldLayerIndex, 0f);
+                shieldAnimator.speed = 1f;
+            }
+        }
+        else
+        {
+            Debug.LogError("Shield Animator has not been assigned!");
+        }
     }
 
     private void OnEnable()
@@ -114,10 +144,12 @@ public class PlayerCombat : MonoBehaviour
             }
         }
 
+        // Reset Weapon 3 air attack combo when the player lands.
         if (isWeapon3AirAttacking && movement.IsGrounded)
         {
             isWeapon3AirAttacking = false;
             isWeapon3AirPausing = false;
+
             rb.gravityScale = originalGravityScale;
             isAttacking = false;
 
@@ -126,7 +158,14 @@ public class PlayerCombat : MonoBehaviour
 
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
 
+            // Reset the entire Weapon 3 combo state.
             currentCombo = 0;
+            comboTimer = 0f;
+            weapon3Attack1Used = false;
+            isWeapon3AttackPending = false;
+            isChargingWeapon3 = false;
+            canQueueNextAttack = false;
+            attackQueued = false;
 
             if (animator != null)
                 animator.Play("Idle", 0, 0f);
@@ -158,13 +197,14 @@ public class PlayerCombat : MonoBehaviour
             shieldTimer -= Time.deltaTime;
             shieldAnimationTimer -= Time.deltaTime;
 
-            if (shieldAnimationTimer <= 0f && animator != null)
+            if (shieldAnimationTimer <= 0f && shieldAnimator != null)
             {
-                animator.speed = 0f;
+                shieldAnimator.speed = 0f;
             }
 
             if (shieldTimer <= 0f)
             {
+                Debug.Log("SHIELD EXPIRED");
                 isShieldActive = false;
                 playerStats.SetShieldActive(false);
 
@@ -172,6 +212,12 @@ public class PlayerCombat : MonoBehaviour
                 {
                     animator.speed = 1f;
                     animator.Play("Idle", 0, 0f);
+                }
+
+                if (shieldAnimator != null)
+                {
+                    shieldAnimator.speed = 1f;
+                    shieldAnimator.Play("Shield Idle", 0, 0f);
                 }
             }
         }
@@ -291,6 +337,9 @@ public class PlayerCombat : MonoBehaviour
     //Ground Attack Stuff For Weapon 1 and 2
     private void StartAttack()
     {
+        if (weaponManager.currentWeapon == WeaponType.Weapon2 && weapon2AttackTimer > 0f)
+            return;
+
         if (weaponManager.currentWeapon == WeaponType.Weapon2 &&
             (weapon2IsReloading || weapon2CurrentAmmo <= 0))
             return;
@@ -340,10 +389,12 @@ public class PlayerCombat : MonoBehaviour
                     weapon2IdleTimer = 0f;
                 }
             }
+
             weapon2IdleTimer = weapon2IdleReloadDelay;
 
             weapon2AttackTimer = weapon2AttackCooldown;
-            FireWeapon2Projectile();
+            string weapon2Direction = movement.FacingRight ? "R" : "L";
+            animator.Play("Weapon2" + weapon2Direction, 0, 0f);
         }
     }
 
@@ -361,6 +412,13 @@ public class PlayerCombat : MonoBehaviour
     {
         DisableAttackHitbox();
         DisableWeapon3SwordHitbox();
+
+        // Restore original constraints after the right-facing Weapon3A1 attack.
+        if (weapon3A1RightYFrozen)
+        {
+            rb.constraints = originalConstraints;
+            weapon3A1RightYFrozen = false;
+        }
 
         canQueueNextAttack = false;
         isAttacking = false;
@@ -490,6 +548,14 @@ public class PlayerCombat : MonoBehaviour
             return;
 
         string direction = movement.FacingRight ? "R" : "L";
+
+        // Freeze Y only during the right-facing Weapon3A1 attack.
+        if (movement.FacingRight)
+        {
+            rb.constraints = originalConstraints | RigidbodyConstraints2D.FreezePositionY;
+            weapon3A1RightYFrozen = true;
+        }
+
         animator.Play("Weapon3A1" + direction, 0, 0f);
     }
 
@@ -613,14 +679,23 @@ public class PlayerCombat : MonoBehaviour
         if (isShieldActive || shieldCooldownTimer > 0f)
             return;
 
+        if (shieldAnimator == null || shieldLayerIndex == -1)
+        {
+            Debug.LogError("Shield Animator or ShieldVisual layer is missing!");
+            return;
+        }
+
         isShieldActive = true;
         playerStats.SetShieldActive(true);
         shieldTimer = shieldDuration;
         shieldCooldownTimer = shieldCooldown;
 
         animator.speed = 1f;
+        shieldAnimator.speed = 1f;
         shieldAnimationTimer = 0.25f;
-        animator.Play("Shield", 0, 0f);
+
+        shieldAnimator.SetLayerWeight(shieldLayerIndex, 1f);
+        shieldAnimator.Play("Shield", shieldLayerIndex, 0f);
     }
 
     public void ResetCombo()

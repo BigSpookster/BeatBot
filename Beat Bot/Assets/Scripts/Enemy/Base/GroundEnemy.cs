@@ -3,7 +3,7 @@ using UnityEngine;
 public class GroundEnemy : Enemy
 {
     [SerializeField] private float gravityStrength = 1f;
-    [SerializeField] private float knockbackForce = 5f;
+    [SerializeField] private float knockbackForce = 1f;
     [SerializeField] private float hitStunDuration = 0.2f;
 
     private float hitStunTimer = 0f;
@@ -52,6 +52,5 @@ public class GroundEnemy : Enemy
         hitStunTimer = hitStunDuration;
         IsInHitStun = true;
         RB.linearVelocity = Vector2.zero;
-        RB.AddForce(knockbackDirection * knockbackForce, ForceMode2D.Impulse);
-    }
+        RB.AddForce(new Vector2(knockbackDirection.x * knockbackForce, 0f), ForceMode2D.Impulse);    }
 }

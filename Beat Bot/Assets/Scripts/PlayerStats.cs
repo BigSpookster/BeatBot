@@ -16,6 +16,7 @@ public class PlayerStats : MonoBehaviour
     private float nextDamageTime = 0f;
     private float currentHealth;
     private float deathState = 0;
+    
 
     //Shield Stuff
     private bool isShieldActive = false;
