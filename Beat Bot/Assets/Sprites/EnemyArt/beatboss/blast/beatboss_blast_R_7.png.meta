@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9bec4e9367f1c7a408a8082e9ef17a19
+guid: cdc78c2420c7cbf449cbb38c5e0a445d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1199879961766233312
-    second: beatboss_chargeloop_1_0
+      213: -7329356469312572599
+    second: beatboss_blast_R_7_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 24
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: beatboss_chargeloop_1_0
+      name: beatboss_blast_R_7_0
       rect:
         serializedVersion: 2
-        x: 33
-        y: 4
-        width: 109
-        height: 122
+        x: 29
+        y: 0
+        width: 84
+        height: 120
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 02b70d1388b295fe0800000000000000
-      internalID: -1199879961766233312
+      spriteID: 943b96eaf15e84a90800000000000000
+      internalID: -7329356469312572599
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      beatboss_chargeloop_1_0: -1199879961766233312
+      beatboss_blast_R_7_0: -7329356469312572599
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

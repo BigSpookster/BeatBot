@@ -72,7 +72,7 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMovable, ITriggerCheckabl
 
     }
 
-    private void Start()
+    protected virtual void Start()
     {
         CurrentHealth = MaxHealth;
 

@@ -183,7 +183,7 @@ MonoBehaviour:
   speed: 5
   coyoteTime: 0.1
   jumpBufferTime: 0.1
-  maxJumpHeight: 14
+  lungeDuration: 0.2
   moveLeft: {fileID: -8879547289890595552, guid: 14dce993a28e6cd499cae05436628e14, type: 3}
   moveRight: {fileID: 5060455312815740339, guid: 14dce993a28e6cd499cae05436628e14, type: 3}
   jump: {fileID: -7988463625095460678, guid: 14dce993a28e6cd499cae05436628e14, type: 3}
@@ -231,6 +231,23 @@ MonoBehaviour:
   comboResetTime: 0.8
   animator: {fileID: 1590278361456747340}
   attackHitbox: {fileID: 6710318747267251900}
+  playerStats: {fileID: 0}
+  weapon2ProjectilePrefab: {fileID: 0}
+  weapon2FirePoint: {fileID: 0}
+  weapon2AttackCooldown: 0.3
+  weapon2MagazineSize: 5
+  weapon2AirShotLimit: 3
+  weapon2ReloadTime: 1
+  weapon2IdleReloadDelay: 2.5
+  weapon2GroundResetTime: 2.5
+  weapon3SwordHitbox: {fileID: 0}
+  weapon3ComboWindow: 0.5
+  chargeStartThreshold: 0.5
+  maxChargeTime: 1
+  weapon3DiveSpeed: 9
+  weapon3AirPauseDuration: 0.25
+  shieldDuration: 1
+  shieldCooldown: 5
 --- !u!114 &7482378090775254403
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -384,4 +401,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b5e0eba0d8c664448ad074f96a12264, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 1
