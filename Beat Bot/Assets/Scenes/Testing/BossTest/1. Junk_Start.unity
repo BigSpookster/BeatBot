@@ -208,7 +208,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7572889591454299369, guid: 8be661e27f8301443b14b609dcaf4e84, type: 3}
       propertyPath: sceneName
-      value: 2. Junk_2
+      value: BossTest2
       objectReference: {fileID: 0}
     - target: {fileID: 7572889591454299369, guid: 8be661e27f8301443b14b609dcaf4e84, type: 3}
       propertyPath: destinationSpawnPointID

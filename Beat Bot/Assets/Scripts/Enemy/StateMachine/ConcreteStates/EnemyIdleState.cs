@@ -69,10 +69,14 @@ public class EnemyIdleState : EnemyState
 
     private void GetNextPosition()
     {
-        targetPos = new Vector3(enemy.patrolPoints[nextPos].position.x, enemy.patrolPoints[nextPos].position.y);
+        if (numPatrolPoints != 0)
+        {
+            targetPos = new Vector3(enemy.patrolPoints[nextPos].position.x, enemy.patrolPoints[nextPos].position.y);
 
-        // Increment nextPos
-        nextPos = (nextPos + 1) % numPatrolPoints;
+            // Increment nextPos
+            nextPos = (nextPos + 1) % numPatrolPoints;
+
+        }
 
     }
 

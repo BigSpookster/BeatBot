@@ -110,6 +110,12 @@ public class MusicManager : MonoBehaviour
 
     }
 
+    public void SetMusicParameter(string name, int val)
+    {
+        musicInstance.setParameterByName(name, val);
+
+    }
+
     public void PlayOneShotSound(EventReference sound, Vector3 worldPos)
     {
         RuntimeManager.PlayOneShot(sound, worldPos);
