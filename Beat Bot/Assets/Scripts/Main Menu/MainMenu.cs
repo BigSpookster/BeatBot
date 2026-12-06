@@ -1,19 +1,67 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class MainMenu : MonoBehaviour
 {
     [Header("Menu Buttons")]
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button continueGameButton;
-    //[SerializeField] private Button optionsButton;
+    [SerializeField] private Button optionsButton;
+
+    [Header("Menu Containers")]
+    [SerializeField] private CanvasGroup mainMenuGroup;
+    [SerializeField] private GameObject settingsMenu;
+
+    [Header("Menu Selection")]
+    [SerializeField] private Slider masterSlider;
+
+    [Header("Input Actions")]
+    [SerializeField] private InputActionReference cancelInput;
 
     private void Start()
     {
-        if(!DataPersistenceManager.instance.HasGameData())
+        if (!DataPersistenceManager.instance.HasGameData())
         {
             continueGameButton.interactable = false;
+        }
+
+        ConfigureNavigation();
+    }
+
+    private void ConfigureNavigation()
+    {
+        // Get the existing navigation settings.
+        Navigation newGameNav = newGameButton.navigation;
+        Navigation optionsNav = optionsButton.navigation;
+
+        if (continueGameButton.interactable)
+        {
+            // Include Continue when a save exists.
+            newGameNav.selectOnRight = continueGameButton;
+            optionsNav.selectOnLeft = continueGameButton;
+        }
+        else
+        {
+            // Skip Continue when no save exists.
+            newGameNav.selectOnRight = optionsButton;
+            optionsNav.selectOnLeft = newGameButton;
+        }
+
+        // Apply the updated navigation settings.
+        newGameButton.navigation = newGameNav;
+        optionsButton.navigation = optionsNav;
+    }
+
+    private void Update()
+    {
+        // Return to the main menu using the Cancel input.
+        if (settingsMenu.activeSelf && cancelInput != null &&
+            cancelInput.action.WasPressedThisFrame())
+        {
+            OnBackClicked();
         }
     }
 
@@ -44,10 +92,45 @@ public class MainMenu : MonoBehaviour
         SceneManager.LoadSceneAsync(savedScene);
     }
 
+    public void OnOptionsClicked()
+    {
+        // Hide and disable the main menu.
+        mainMenuGroup.alpha = 0f;
+        mainMenuGroup.interactable = false;
+        mainMenuGroup.blocksRaycasts = false;
+
+        // Open the settings menu.
+        settingsMenu.SetActive(true);
+
+        SelectMenuObject(masterSlider.gameObject);
+    }
+
+    public void OnBackClicked()
+    {
+        // Close the settings menu.
+        settingsMenu.SetActive(false);
+
+        // Show and enable the main menu.
+        mainMenuGroup.alpha = 1f;
+        mainMenuGroup.interactable = true;
+        mainMenuGroup.blocksRaycasts = true;
+
+        SelectMenuObject(optionsButton.gameObject);
+    }
+
+    private void SelectMenuObject(GameObject selectedObject)
+    {
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(selectedObject);
+        }
+    }
+
     private void DisableMenuButtons()
     {
         newGameButton.interactable = false;
         continueGameButton.interactable = false;
-        //optionButton.interactable = false;
+        optionsButton.interactable = false;
     }
 }

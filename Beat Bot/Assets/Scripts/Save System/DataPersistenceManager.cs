@@ -2,23 +2,43 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.SceneManagement;
+using FMODUnity;
 
 public class DataPersistenceManager : MonoBehaviour
 {
+    // Debugging Tool - Just to make sure game doesn't break while testing
     [Header("Debugging")]
     [SerializeField] private bool initalizeDataIfNull = false;
 
+    // File Storage Variables - Change name & encyrpt game data
     [Header("File Storage Config")]
     [SerializeField] private string fileName;
+    [SerializeField] private string settingsFileName;
     [SerializeField] private bool useEncryption;
 
+    // Variables
     private GameData gameData;
     private List<IDataPersistence> dataPersistenceObjects;
     private FileDataHandler dataHandler;
+
+    private SettingsData settingsData;
+    private FileDataHandler settingsDataHandler;
+
     private bool loadDataOnNextScene = false;
     private bool isInitialSceneLoad = true;
 
     public static DataPersistenceManager instance { get; private set; }
+
+    // Applies saved settings when game starts
+    private void Start()
+    {
+        if(instance != this)
+        {
+            return;
+        }
+
+        ApplySettings();
+    }
 
     private void Awake()
     {
@@ -35,6 +55,20 @@ public class DataPersistenceManager : MonoBehaviour
 
         // Read existing save data from disk when the game starts
         this.gameData = dataHandler.Load();
+
+        // Initialize and load audio settings
+        this.settingsDataHandler = new FileDataHandler(
+            Application.persistentDataPath,
+            settingsFileName,
+            useEncryption);
+
+        this.settingsData = settingsDataHandler.Load<SettingsData>();
+
+        // Use default settings if no settings file exists
+        if (this.settingsData == null)
+        {
+            this.settingsData = new SettingsData();
+        }
 
         // Only create temporary default data when development mode is enabled
         if(this.gameData == null && initalizeDataIfNull)
@@ -126,6 +160,27 @@ public class DataPersistenceManager : MonoBehaviour
 
         // Save that data to a file using the data handler
         dataHandler.Save(gameData);
+    }
+
+    // Save audio settings independently of gameplay progress
+    public void SaveSettings(float masterVolume, float SFXVolume, float musicVolume)
+    {
+        settingsData.masterVolume = Mathf.Clamp01(masterVolume);
+        settingsData.SFXVolume = Mathf.Clamp01(SFXVolume);
+        settingsData.musicVolume = Mathf.Clamp01(musicVolume);
+
+        settingsDataHandler.Save(settingsData);
+    }
+
+    // Apply the stored volume settings to FMOD
+    public void ApplySettings()
+    {
+        // Get settings data for each volume setting
+        RuntimeManager.GetBus("bus:/").setVolume(settingsData.masterVolume);
+
+        RuntimeManager.GetBus("bus:/SFX").setVolume(settingsData.SFXVolume);
+
+        RuntimeManager.GetBus("bus:/Music").setVolume(settingsData.musicVolume);
     }
 
     public void OnApplicationQuit()

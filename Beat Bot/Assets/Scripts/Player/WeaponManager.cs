@@ -11,6 +11,11 @@ public class WeaponManager : MonoBehaviour
 
     private void Update()
     {
+        if(PauseMenu.BlockGameplayInput)
+        {
+            return;
+        }
+
        if(swapWeapon1.action.WasPressedThisFrame())
        {
             int nextWeapon = (int)currentWeapon + 1;

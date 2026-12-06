@@ -19,12 +19,19 @@ public class FileDataHandler
 
     public GameData Load()
     {
+        return Load<GameData>();
+    }
+
+    // Load Function - TData supports both GameData & SettingData
+    public TData Load<TData>() where TData : class
+    {
         // Path.Combine just in case of using different OS
         string fullPath = Path.Combine(dataDirPath, dataFileName);
 
         Debug.Log("Looking for save at: " + fullPath);
         Debug.Log("Save file exists: " + File.Exists(fullPath));
-        GameData loadedData = null;
+        
+        TData loadedData = null;
         
         if(File.Exists(fullPath))
         {
@@ -46,7 +53,7 @@ public class FileDataHandler
                     dataToLoad = EncryptDecrypt(dataToLoad);
                 }
                 // Deserialize the data JSON into the C# object
-                loadedData = JsonUtility.FromJson<GameData>(dataToLoad);
+                loadedData = JsonUtility.FromJson<TData>(dataToLoad);
             }
             catch(Exception e)
             {
@@ -57,7 +64,7 @@ public class FileDataHandler
         return loadedData;
     }
 
-    public void Save(GameData data)
+    public void Save<TData>(TData data) where TData : class
     {
         // Path.Combine just in case of using different OS
         string fullPath = Path.Combine(dataDirPath, dataFileName);
