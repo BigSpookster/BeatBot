@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyDamage : MonoBehaviour
 {
     [SerializeField] private float damage = 1f;
+    [SerializeField] private bool ignoreAttckImmunity = false;
 
     private void OnTriggerStay2D(Collider2D other)
     {
@@ -12,7 +13,7 @@ public class EnemyDamage : MonoBehaviour
             PlayerCombat playerCombat = other.GetComponentInParent<PlayerCombat>();
 
             // Prevent enemy contact damage while the player is attacking.
-            if (playerCombat != null && playerCombat.IsAttacking)
+            if (!ignoreAttckImmunity && playerCombat != null && playerCombat.IsAttacking)
                 return;
 
             PlayerStats playerStats = other.GetComponentInParent<PlayerStats>();

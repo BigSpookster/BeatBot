@@ -129,6 +129,8 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
+        bool allowInput = !PauseMenu.BlockGameplayInput;
+
         if (isWeapon3AirPausing)
         {
             weapon3AirPauseTimer -= Time.deltaTime;
@@ -272,7 +274,19 @@ public class PlayerCombat : MonoBehaviour
         if (isShieldActive)
             return;
 
-        if (weaponManager.currentWeapon == WeaponType.Weapon3 && movement.IsGrounded)
+        if (!allowInput)
+        {
+            // Cancel pending or charging attacks when paused.
+            isWeapon3AttackPending = false;
+            weapon3ChargeTimer = 0f;
+
+            if (isChargingWeapon3)
+            {
+                isChargingWeapon3 = false;
+                EndAttack();
+            }
+        }
+        else if (weaponManager.currentWeapon == WeaponType.Weapon3 && movement.IsGrounded)
         {
             if (attackInput.action.WasPressedThisFrame())
                 HandleWeapon3ChargeInput();

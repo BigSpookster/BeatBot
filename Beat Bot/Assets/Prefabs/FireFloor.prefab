@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2555186761734233225}
   - component: {fileID: 5281465651976361528}
   - component: {fileID: 2038175627043629607}
+  - component: {fileID: 2894889812158934833}
   m_Layer: 0
   m_Name: FireFloor
   m_TagString: FireFloor
@@ -157,3 +158,17 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2894889812158934833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6956735717126650263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98f531d75cbf7b84f87b89f88ec3c354, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 1
+  ignoreAttckImmunity: 0

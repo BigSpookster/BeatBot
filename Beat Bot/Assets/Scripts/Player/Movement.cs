@@ -65,14 +65,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        bool allowInput = !PauseMenu.BlockGameplayInput;
         canDoubleJump = weaponManager.currentWeapon == WeaponType.Weapon2;
         canDash = weaponManager.currentWeapon == WeaponType.Weapon1;
-        if (weaponManager.currentWeapon == WeaponType.Weapon3 && weaponAbility.action.WasPressedThisFrame())
+        if (allowInput && weaponManager.currentWeapon == WeaponType.Weapon3 && weaponAbility.action.WasPressedThisFrame())
         {
             playerCombat.ActivateShield();
         }
-        bool leftPressed = moveLeft.action.IsPressed();
-        bool rightPressed = moveRight.action.IsPressed();
+        bool leftPressed = allowInput && moveLeft.action.IsPressed();
+        bool rightPressed = allowInput && moveRight.action.IsPressed();
 
         if (leftPressed && !rightPressed)
         {
@@ -105,11 +106,11 @@ public class PlayerMovement : MonoBehaviour
         else if (horizontal > 0f)
             facingRight = true;
 
-        if (anim != null)
+        if (anim != null && Time.timeScale != 0f)
             anim.SetFloat("MoveX", horizontal);
 
         // Weapon ability dash
-        if (canDash && weaponAbility.action.WasPressedThisFrame() && !isDashing)
+        if (allowInput && canDash && weaponAbility.action.WasPressedThisFrame() && !isDashing)
         {
             if (isGrounded && dashCooldownCounter <= 0f)
                 StartDash();
@@ -135,7 +136,7 @@ public class PlayerMovement : MonoBehaviour
             coyoteTimeCounter -= Time.deltaTime;
 
         // Jump buffer
-        if (jumpingLocked)
+        if (jumpingLocked || !allowInput)
         {
             jumpBufferCounter = 0f;
         }
@@ -150,7 +151,7 @@ public class PlayerMovement : MonoBehaviour
         bool FirstJump = jumpsRemaining == 2 && (isGrounded || coyoteTimeCounter > 0f);
         bool SecondJump = canDoubleJump && jumpsRemaining == 1 && !isGrounded;
 
-        if (!jumpingLocked && jumpBufferCounter > 0f && (FirstJump || SecondJump))
+        if (allowInput && !jumpingLocked && jumpBufferCounter > 0f && (FirstJump || SecondJump))
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 10f);
            
@@ -160,7 +161,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Variable jump height
-        if (jump.action.WasReleasedThisFrame() && rb.linearVelocity.y > 0f){
+        if (allowInput && jump.action.WasReleasedThisFrame() && rb.linearVelocity.y > 0f){
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,
                 rb.linearVelocity.y * jumpCutMultiplier
