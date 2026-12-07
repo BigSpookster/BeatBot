@@ -47,4 +47,4 @@ MonoBehaviour:
   initalizeDataIfNull: 0
   fileName: beatbotData.game
   settingsFileName: beatbotSettings.game
-  useEncryption: 0
+  useEncryption: 1

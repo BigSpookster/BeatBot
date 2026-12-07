@@ -15317,7 +15317,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4790517334118116428, guid: 1851325ec63f9374e9d1a8901cef8b1d, type: 3}
       propertyPath: useEncryption
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7409885696225393482, guid: 1851325ec63f9374e9d1a8901cef8b1d, type: 3}
       propertyPath: m_Name
