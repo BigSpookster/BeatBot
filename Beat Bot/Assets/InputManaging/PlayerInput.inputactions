@@ -117,6 +117,17 @@
                 },
                 {
                     "name": "",
+                    "id": "a77dd03c-33a2-4ea9-8ed6-93cbaf954d97",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "WeaponAbility",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "65b0c22b-433c-4a59-80c0-8d1f6ede3923",
                     "path": "<Keyboard>/a",
                     "interactions": "",
@@ -184,7 +195,7 @@
                 {
                     "name": "",
                     "id": "f0aff253-1c93-4c34-b523-eb474f3b85a3",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -206,7 +217,7 @@
                 {
                     "name": "",
                     "id": "639f838d-40cb-415f-8b0a-c665e977eeae",
-                    "path": "<Gamepad>/rightShoulder",
+                    "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
