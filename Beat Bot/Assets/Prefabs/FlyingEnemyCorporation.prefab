@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -8628259258565639076, guid: 260cf1bfa33a34a0e98e6d85591d5bfb, type: 3}
+  m_Sprite: {fileID: 4548422971489558234, guid: fb7a479198a94620b3a3c6d3f243c3df, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -534,3 +534,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0

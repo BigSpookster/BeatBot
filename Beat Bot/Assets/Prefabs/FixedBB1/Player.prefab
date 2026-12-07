@@ -180,7 +180,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4697836442598492147, guid: 6103d7c9e7a8650479c736212ceb9417, type: 3}
       propertyPath: dashDuration
-      value: 0.2
+      value: 0.275
       objectReference: {fileID: 0}
     - target: {fileID: 5278293426221066968, guid: 6103d7c9e7a8650479c736212ceb9417, type: 3}
       propertyPath: m_LocalPosition.x
