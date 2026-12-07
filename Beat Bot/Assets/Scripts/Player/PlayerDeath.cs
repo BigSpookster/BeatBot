@@ -103,6 +103,11 @@ public class PlayerDeath : MonoBehaviour
     // Reload the scene at the respawn point
     public void ReloadScene()
     {
+        // Call musicmanager to restart the music
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.PrepareForRespawn();
+        }
         // If we have a saved checkpoint scene, return to it
         if(GameSession.Instance != null && !string.IsNullOrEmpty(GameSession.Instance.CurrentCheckpointScene))
         {

@@ -9,38 +9,56 @@ EditorBuildSettings:
     path: Assets/Scenes/Testing/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/Scenes/TitleScreen.unity
+    guid: ce4c158c322a51a438c9db43a12b64a2
+  - enabled: 1
     path: Assets/Scenes/1. Junk_Start.unity
     guid: fa184155acffe2f47b864f3af009fd21
-  - enabled: 1
-    path: Assets/Scenes/Testing/BeatBot.unity
-    guid: 90029cf53587b0a4583cf4a8e516bb2d
-  - enabled: 1
-    path: Assets/Scenes/Testing/UI&CheckpointTest.unity
-    guid: e41baa01ca4dff343aa8dc9486a4d091
-  - enabled: 1
-    path: Assets/Scenes/TEMP_Junk-End.unity
-    guid: 9877ab3e2944c054387ecf3999f128d7
   - enabled: 1
     path: Assets/Scenes/2. Junk_2.unity
     guid: 6501e23bc64d88342a84210aeaeecdba
   - enabled: 1
-    path: Assets/Scenes/Junkyard/2.1. Junk_2.1.unity
-    guid: 85c3f07a1abc4fb4d961138ec5cae1c7
-  - enabled: 1
-    path: Assets/Scenes/4. Junk_4.unity
-    guid: 41dadc7e7a65280479b1d25612b4fe12
-  - enabled: 1
-    path: Assets/Scenes/Junkyard/5. Junk_Boss-Prep.unity
-    guid: 3fb1beba5d6107149af036e55548d212
-  - enabled: 1
-    path: Assets/Scenes/Junkyard/6. Junk_BOSS.unity
-    guid: 45a92fefbcc0aeb448732eb9b1cdabd0
+    path: Assets/Scenes/2.1. Junk_2.1.unity
+    guid: 1d2776121bd93be4390568db7da833fb
   - enabled: 1
     path: Assets/Scenes/3. Junk_3.unity
     guid: 16d4e6232f6b6e247a597b188146a37d
   - enabled: 1
-    path: Assets/Scenes/TitleScreen.unity
-    guid: ce4c158c322a51a438c9db43a12b64a2
+    path: Assets/Scenes/4. Junk_4.unity
+    guid: 41dadc7e7a65280479b1d25612b4fe12
+  - enabled: 1
+    path: Assets/Scenes/5. Corp_5.unity
+    guid: c296ae814ba1b1d43a77cb5d7b4cd53f
+  - enabled: 1
+    path: Assets/Scenes/6. Corp_6.unity
+    guid: aebcbc91347b60e459dd5937f8c3a6e2
+  - enabled: 1
+    path: Assets/Scenes/7. Corp_7.unity
+    guid: e0aa534f798ba5e46ae3e3b3d83aa749
+  - enabled: 1
+    path: Assets/Scenes/8. Corp_8.unity
+    guid: 1e5de08b24ea5864fa1710a2944d856d
+  - enabled: 1
+    path: Assets/Scenes/BOSS. CORP_BOSS.unity
+    guid: 863e02063deba0046bb9d5124ce89e46
+  - enabled: 0
+    path: Assets/Scenes/Testing/BeatBot.unity
+    guid: 90029cf53587b0a4583cf4a8e516bb2d
+  - enabled: 0
+    path: Assets/Scenes/Testing/UI&CheckpointTest.unity
+    guid: e41baa01ca4dff343aa8dc9486a4d091
+  - enabled: 0
+    path: Assets/Scenes/TEMP_Junk-End.unity
+    guid: 9877ab3e2944c054387ecf3999f128d7
+  - enabled: 0
+    path: Assets/Scenes/Junkyard/3. Junk_3.unity
+    guid: 85c3f07a1abc4fb4d961138ec5cae1c7
+  - enabled: 0
+    path: Assets/Scenes/Junkyard/5. Junk_Boss-Prep.unity
+    guid: 3fb1beba5d6107149af036e55548d212
+  - enabled: 0
+    path: Assets/Scenes/Junkyard/6. Junk_BOSS.unity
+    guid: 45a92fefbcc0aeb448732eb9b1cdabd0
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

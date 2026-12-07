@@ -2,6 +2,7 @@ using UnityEngine;
 using FMODUnity;
 using System;
 using System.Runtime.InteropServices;
+using UnityEngine.SceneManagement;
 
 public class MusicManager : MonoBehaviour
 {
@@ -10,11 +11,10 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private FMODUnity.EventReference music;
 
     public TimelineInfo timelineInfo = null;
-    private GCHandle timelineHandle;
 
     private FMOD.Studio.EventInstance musicInstance;
 
-    private FMOD.Studio.EVENT_CALLBACK beatCallback;
+    private static readonly FMOD.Studio.EVENT_CALLBACK beatCallback = BeatEventCallback;
 
     public delegate void BeatEventDelegate();
     public static event BeatEventDelegate beatUpdated;
@@ -28,18 +28,22 @@ public class MusicManager : MonoBehaviour
     [StructLayout(LayoutKind.Sequential)]
     public class TimelineInfo
     {
-        public int currentBeat = 0;
-        public FMOD.StringWrapper lastMarker = new FMOD.StringWrapper();
-
+        public volatile int currentBeat = 0;
+        public volatile string lastMarker = null;
     }
 
     private void Awake()
     {
         if (Instance != null && Instance != this)
         {
+            // Switch music if the new scene uses a different event.
+            if (!music.IsNull && (!Instance.musicInstance.isValid() || !Instance.music.Guid.Equals(music.Guid)))
+            {
+                Instance.SwitchMusic(music);
+            }
+
             Destroy(gameObject);
             return;
-
         }
 
         
@@ -47,49 +51,90 @@ public class MusicManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        if (!music.IsNull)
-        {
-            musicInstance = RuntimeManager.CreateInstance(music);
-            musicInstance.start();
-
-        }
+        StartMusic();
 
     }
 
-    private void Start()
+    private void StartMusic()
     {
         if (!music.IsNull)
         {
-            timelineInfo = new TimelineInfo();
-            beatCallback = new FMOD.Studio.EVENT_CALLBACK(BeatEventCallback);
-            timelineHandle = GCHandle.Alloc(timelineInfo, GCHandleType.Pinned);
-            musicInstance.setUserData(GCHandle.ToIntPtr(timelineHandle));
-            musicInstance.setCallback(beatCallback, FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_BEAT | FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
+            musicInstance = RuntimeManager.CreateInstance(music);
 
+            timelineInfo = new TimelineInfo();
+            lastBeat = 0;
+            lastMarkerString = null;
+
+            GCHandle timelineHandle = GCHandle.Alloc(timelineInfo);
+
+            musicInstance.setUserData(GCHandle.ToIntPtr(timelineHandle));
+
+            musicInstance.setCallback(beatCallback, FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_BEAT | FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_MARKER | FMOD.Studio.EVENT_CALLBACK_TYPE.DESTROYED);
+
+            musicInstance.start();
+        }
+    }
+
+    private void SwitchMusic(EventReference newMusic)
+    {
+        StopMusic();
+
+        music = newMusic;
+
+        StartMusic();
+    }
+
+    private void StopMusic()
+    {
+        if (musicInstance.isValid())
+        {
+            musicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            musicInstance.release();
+            musicInstance.clearHandle();
         }
 
+        timelineInfo = null;
+    }
+
+    public void PrepareForRespawn()
+    {
+        // Stop the current music before reloading the scene.
+        StopMusic();
+
+        SceneManager.sceneLoaded -= RestartMusicAfterRespawn;
+        SceneManager.sceneLoaded += RestartMusicAfterRespawn;
+    }
+
+    private void RestartMusicAfterRespawn(Scene scene, LoadSceneMode mode)
+    {
+        SceneManager.sceneLoaded -= RestartMusicAfterRespawn;
+
+        // Restart music if the new scene has not already started it.
+        if (!musicInstance.isValid())
+        {
+            StartMusic();
+        }
     }
 
     private void OnDestroy()
     {
         if (Instance == this)
         {
-            musicInstance.setUserData(IntPtr.Zero);
-            musicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            musicInstance.release();
+            SceneManager.sceneLoaded -= RestartMusicAfterRespawn;
 
-            if (timelineHandle.IsAllocated)
-            {
-                timelineHandle.Free();
-            }
-            
+            StopMusic();
+
             Instance = null;
         }
-
     }
 
     private void Update()
     {
+        if(timelineInfo == null)
+        {
+            return;
+        }
+
         if (lastMarkerString != timelineInfo.lastMarker)
         {
             lastMarkerString = timelineInfo.lastMarker;
@@ -125,6 +170,11 @@ public class MusicManager : MonoBehaviour
 #if UNITY_EDITOR
     void OnGUI()
     {
+        if (timelineInfo == null)
+        {
+            return;
+        }
+
         GUILayout.Box($"Current Beat = {timelineInfo.currentBeat}, Last Marker = {(string) timelineInfo.lastMarker}");
 
     }
@@ -160,11 +210,15 @@ public class MusicManager : MonoBehaviour
                 case FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_MARKER:
                     {
                         var parameter = (FMOD.Studio.TIMELINE_MARKER_PROPERTIES) Marshal.PtrToStructure(parameterPtr, typeof(FMOD.Studio.TIMELINE_MARKER_PROPERTIES));
-                        timelineInfo.lastMarker = parameter.name;
+                        timelineInfo.lastMarker = (string)parameter.name;
 
                     }
                     break;
-
+                case FMOD.Studio.EVENT_CALLBACK_TYPE.DESTROYED:
+                    {
+                        timelineHandle.Free();
+                    }
+                    break;
             }
 
         }

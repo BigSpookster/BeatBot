@@ -307,7 +307,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deathScreenUI: {fileID: 0}
   playerDeath: {fileID: 7314659992842547359}
-  baseMaxHealth: 5
+  baseMaxHealth: 12
   healthPerUpgrade: 0
   takeDamageCooldown: 1
   healthBar: {fileID: 0}

@@ -11,6 +11,7 @@ public class PauseMenu : MonoBehaviour
     [Header("Menu Containers")]
     public GameObject container;
     [SerializeField] private GameObject settingsMenu;
+    [SerializeField] private CanvasGroup healthBarGroup;
 
     [Header("Menu Selection")]
     [SerializeField] private Button resumeButton;
@@ -45,6 +46,12 @@ public class PauseMenu : MonoBehaviour
         if (pauseInput != null)
         {
             pauseInput.action.Disable();
+        }
+
+        // Just in case unhiding health bar fails in later function
+        if (healthBarGroup != null)
+        {
+            healthBarGroup.alpha = 1f;
         }
 
         UnfreezeGameplay();
@@ -107,6 +114,12 @@ public class PauseMenu : MonoBehaviour
         resumeFrame = Time.frameCount;
         IsPaused = false;
 
+        // Unhide health bar when unpausing
+        if (healthBarGroup != null)
+        {
+            healthBarGroup.alpha = 1f;
+        }
+        
         SelectMenuObject(null);
     }
 
@@ -193,6 +206,12 @@ public class PauseMenu : MonoBehaviour
     {
         IsPaused = true;
 
+        // Hide health bar when pausing
+        if (healthBarGroup != null)
+        {
+            healthBarGroup.alpha = 0f;
+        }
+        
         FreezeGameplay();
 
         settingsMenu.SetActive(false);

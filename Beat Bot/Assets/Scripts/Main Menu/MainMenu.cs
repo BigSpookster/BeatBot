@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button continueGameButton;
     [SerializeField] private Button optionsButton;
+    [SerializeField] private Button quitGameButton;
 
     [Header("Menu Containers")]
     [SerializeField] private CanvasGroup mainMenuGroup;
@@ -33,26 +34,26 @@ public class MainMenu : MonoBehaviour
 
     private void ConfigureNavigation()
     {
-        // Get the existing navigation settings.
         Navigation newGameNav = newGameButton.navigation;
         Navigation optionsNav = optionsButton.navigation;
+        Navigation quitNav = quitGameButton.navigation;
 
         if (continueGameButton.interactable)
         {
-            // Include Continue when a save exists.
             newGameNav.selectOnRight = continueGameButton;
             optionsNav.selectOnLeft = continueGameButton;
+            quitNav.selectOnUp = continueGameButton;
         }
         else
         {
-            // Skip Continue when no save exists.
             newGameNav.selectOnRight = optionsButton;
             optionsNav.selectOnLeft = newGameButton;
+            quitNav.selectOnUp = newGameButton;
         }
 
-        // Apply the updated navigation settings.
         newGameButton.navigation = newGameNav;
         optionsButton.navigation = optionsNav;
+        quitGameButton.navigation = quitNav;
     }
 
     private void Update()
@@ -132,5 +133,15 @@ public class MainMenu : MonoBehaviour
         newGameButton.interactable = false;
         continueGameButton.interactable = false;
         optionsButton.interactable = false;
+        quitGameButton.interactable = false;
+    }
+
+    public void OnQuitGameClicked()
+    {
+    #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+    #else
+        Application.Quit();
+    #endif
     }
 }
