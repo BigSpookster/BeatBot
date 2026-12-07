@@ -1102,7 +1102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2739579165946533811, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: m_GravityScale
-      value: 1.3
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 4076112363426830439, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: speed
