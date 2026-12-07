@@ -501,7 +501,7 @@ MonoBehaviour:
   newGameButton: {fileID: 1186966973}
   continueGameButton: {fileID: 471399266}
   optionsButton: {fileID: 2143331547}
-  quitGameButton: {fileID: 0}
+  quitGameButton: {fileID: 126716243}
   mainMenuGroup: {fileID: 753485395}
   settingsMenu: {fileID: 2116449574}
   masterSlider: {fileID: 2116449573}
