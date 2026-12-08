@@ -83,14 +83,39 @@ public class MainMenu : MonoBehaviour
 
     public void OnContinuedGameClicked()
     {
-        DisableMenuButtons();
-        // Load the next scene - which will in turn load the game because of
-        // OnSceneUnloaded() in the DataPersistenceManager
-        string savedScene = DataPersistenceManager.instance.GetCheckpointScene();
+        if (DataPersistenceManager.instance == null)
+        {
+            Debug.LogError("DataPersistenceManager is missing.");
+            return;
+        }
+
+        string savedScene =
+            DataPersistenceManager.instance.GetCheckpointScene();
+
+        Debug.Log("Continue requested scene: " + savedScene);
+        Debug.Log("Current Time Scale: " + Time.timeScale);
+
+        // Verify that the saved scene can actually be loaded.
+        if (string.IsNullOrEmpty(savedScene) ||
+            !Application.CanStreamedLevelBeLoaded(savedScene))
+        {
+            Debug.LogError("Invalid saved checkpoint scene: " + savedScene);
+            return;
+        }
+
+        // Load the saved scene.
+        AsyncOperation loadOperation =
+            SceneManager.LoadSceneAsync(savedScene);
+
+        if (loadOperation == null)
+        {
+            Debug.LogError("Failed to load scene: " + savedScene);
+            return;
+        }
 
         DataPersistenceManager.instance.PrepareForDataLoad();
 
-        SceneManager.LoadSceneAsync(savedScene);
+        DisableMenuButtons();
     }
 
     public void OnOptionsClicked()

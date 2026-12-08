@@ -32,7 +32,6 @@
 			<destination>{8fd13af4-cc22-40c9-9810-5143e4d0eb47}</destination>
 		</relationship>
 		<relationship name="banks">
-			<destination>{42ea2c57-d671-47b0-b38f-e7901b73752f}</destination>
 			<destination>{53b87de6-eac3-480a-9d89-f12b4f5061c2}</destination>
 		</relationship>
 	</object>
