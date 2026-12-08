@@ -214,6 +214,8 @@ MonoBehaviour:
       Data4: -246639466
     Path: event:/Enemies/SwordEnemyWindup1
   gravityStrength: 1
+  knockbackForce: 1
+  hitStunDuration: 0.2
   ChargeSpeed: 12
 --- !u!1 &2849040147210623010
 GameObject:
@@ -536,3 +538,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0

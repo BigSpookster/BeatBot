@@ -224,7 +224,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.42, y: 0.47}
+    oldSize: {x: 1.75, y: 1.9583334}
     newSize: {x: 0.42, y: 0.47}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -255,7 +255,7 @@ MonoBehaviour:
   weaponAbility: {fileID: 5134705696063272799, guid: 14dce993a28e6cd499cae05436628e14, type: 3}
   dashSpeed: 14
   dashDuration: 0.18
-  dashCooldown: 1
+  dashCooldown: 0.5
 --- !u!95 &3119733056903815643
 Animator:
   serializedVersion: 7
@@ -293,6 +293,7 @@ MonoBehaviour:
   currentWeapon: 0
   swapWeapon1: {fileID: 4466606668281725550, guid: 14dce993a28e6cd499cae05436628e14, type: 3}
   swapWeapon2: {fileID: 682643185271688400, guid: 14dce993a28e6cd499cae05436628e14, type: 3}
+  playerCombat: {fileID: 0}
 --- !u!114 &538401839944201683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,6 +311,15 @@ MonoBehaviour:
   comboResetTime: 0.8
   animator: {fileID: 3119733056903815643}
   attackHitbox: {fileID: 2156560970772129255}
+  playerStats: {fileID: 0}
+  weapon2ProjectilePrefab: {fileID: 7693823132575769448, guid: 651c83cae39843841929d4cfeaee786d, type: 3}
+  weapon2FirePoint: {fileID: 3688948977127269449}
+  weapon2AttackCooldown: 0.3
+  weapon2MagazineSize: 5
+  weapon2AirShotLimit: 3
+  weapon2ReloadTime: 0.5
+  weapon2IdleReloadDelay: 1.5
+  weapon2GroundResetTime: 2.5
   weapon3SwordHitbox: {fileID: 3938702569415470670}
   weapon3ComboWindow: 0.5
   chargeStartThreshold: 0.25
@@ -318,14 +328,8 @@ MonoBehaviour:
   weapon3AirPauseDuration: 0.1
   shieldDuration: 1
   shieldCooldown: 5
-  weapon2ProjectilePrefab: {fileID: 7693823132575769448, guid: 651c83cae39843841929d4cfeaee786d, type: 3}
-  weapon2FirePoint: {fileID: 3688948977127269449}
-  weapon2AttackCooldown: 0.3
-  weapon2MagazineSize: 5
-  weapon2AirShotLimit: 3
-  weapon2ReloadTime: 0.5
-  weapon2IdleReloadDelay: 1.5
-  playerStats: {fileID: 0}
+  shieldLayerName: Base Layer
+  shieldAnimator: {fileID: 0}
 --- !u!1 &3938702569415470670
 GameObject:
   m_ObjectHideFlags: 0
