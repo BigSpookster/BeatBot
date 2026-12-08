@@ -263383,6 +263383,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Checkpoint_Junk-2_End
       objectReference: {fileID: 0}
+    - target: {fileID: 1019798119928538176, guid: c64fcbe5c826f3e4984d049a04021549, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
