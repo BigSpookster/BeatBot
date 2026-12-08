@@ -140,11 +140,21 @@ public class Enemy : MonoBehaviour, IDamageable, IEnemyMovable, ITriggerCheckabl
 
     }
 
+    
     public void Die()
     {
-        Destroy(gameObject);
+        // Show the win screen if the boss is defeated
+        if (GetComponent<BossEnemy>() != null)
+        {
+            WinScreenManager winScreen = FindFirstObjectByType<WinScreenManager>();
 
+            if (winScreen != null)
+                winScreen.ShowWinScreen();
+        }
+
+        Destroy(gameObject);
     }
+
 
 
     /* Distance Check Functions */

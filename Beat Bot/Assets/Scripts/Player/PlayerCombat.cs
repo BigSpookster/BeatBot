@@ -474,7 +474,7 @@ public class PlayerCombat : MonoBehaviour
         {
             case WeaponType.Weapon1:
                 if (currentCombo == 1 || currentCombo == 2)
-                    return 3f;
+                    return 3000f;
                 if (currentCombo == 3)
                     return 5f;
                 break;
