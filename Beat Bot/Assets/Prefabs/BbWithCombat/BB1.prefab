@@ -308,13 +308,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attackInput: {fileID: -1201350039148604013, guid: 14dce993a28e6cd499cae05436628e14, type: 3}
   maxCombo: 3
-  comboResetTime: 0.8
+  comboResetTime: 0.4
   animator: {fileID: 3119733056903815643}
   attackHitbox: {fileID: 2156560970772129255}
   playerStats: {fileID: 0}
   weapon2ProjectilePrefab: {fileID: 7693823132575769448, guid: 651c83cae39843841929d4cfeaee786d, type: 3}
   weapon2FirePoint: {fileID: 3688948977127269449}
-  weapon2AttackCooldown: 0.3
+  weapon2AttackCooldown: 0.2
   weapon2MagazineSize: 5
   weapon2AirShotLimit: 3
   weapon2ReloadTime: 0.5
@@ -325,7 +325,7 @@ MonoBehaviour:
   chargeStartThreshold: 0.25
   maxChargeTime: 1.5
   weapon3DiveSpeed: 9
-  weapon3AirPauseDuration: 0.1
+  weapon3AirPauseDuration: 0.05
   shieldDuration: 1
   shieldCooldown: 5
   shieldLayerName: Base Layer

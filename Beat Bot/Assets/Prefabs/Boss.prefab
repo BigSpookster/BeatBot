@@ -220,6 +220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0
 --- !u!1 &2870747593448164568
 GameObject:
   m_ObjectHideFlags: 0
@@ -440,6 +441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0
 --- !u!1 &6974633136851371237
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,6 +598,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0
 --- !u!1 &8220878022963501386
 GameObject:
   m_ObjectHideFlags: 0
@@ -709,7 +712,7 @@ MonoBehaviour:
   animator: {fileID: 8580458385932458691}
   isGroundEnemy: 0
   <MaxHealth>k__BackingField: 100
-  attackInterval: 4
+  attackInterval: 8
   isAttacking: 0
   MovementSpeed: 2
   patrolPoints: []
