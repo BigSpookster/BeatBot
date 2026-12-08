@@ -16,12 +16,24 @@ public class WinScreenManager : MonoBehaviour
     // Activate win screen
     public void ShowWinScreen()
     {
+        // Find pauseMenu object
+        PauseMenu pauseMenu = FindFirstObjectByType<PauseMenu>();
+
+        // Prevent game from pausing
+        if (pauseMenu != null)
+        {
+            pauseMenu.BlockPausingForDeath();
+        }
+
         // Freeze gameplay
         Time.timeScale = 0f;
 
         winScreen.SetActive(true);
+        winBackground.gameObject.SetActive(true);
+
         winText.alpha = 0f;
         winBackground.alpha = 0f;
+        
 
         StartCoroutine(WinSequence());
     }
@@ -29,22 +41,21 @@ public class WinScreenManager : MonoBehaviour
     // Perform win screen animation
     private IEnumerator WinSequence()
     {
-        // Fade screen to black
-        yield return StartCoroutine(FadeToBlack());
-
-        // Keep visible
-        yield return new WaitForSecondsRealtime(0.5f);
-
         // Fade in victory text
         yield return StartCoroutine(FadeInWinText());
 
-        // Keep visible
+        // Keep victory text visible
         yield return new WaitForSecondsRealtime(1f);
 
-        // Reset time before transitioning to Main Menu
+        // Fade screen to black
+        yield return StartCoroutine(FadeToBlack());
+
+        // Keep black screen visible
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        // Reset time before transitioning
         Time.timeScale = 1f;
 
-        // Transition to Main Menu
         SceneManager.LoadScene("TitleScreen");
     }
 
