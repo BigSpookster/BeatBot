@@ -310,6 +310,10 @@ PrefabInstance:
       propertyPath: m_GravityScale
       value: 1.6
       objectReference: {fileID: 0}
+    - target: {fileID: 2739579165946533811, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3522677081571472716, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -17.8
@@ -341,6 +345,10 @@ PrefabInstance:
     - target: {fileID: 4414864194674337951, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: healthPerUpgrade
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4414864194674337951, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
+      propertyPath: takeDamageCooldown
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6893667912703774665, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: m_LocalPosition.x

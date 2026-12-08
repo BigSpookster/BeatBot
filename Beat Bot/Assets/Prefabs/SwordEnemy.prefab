@@ -331,6 +331,8 @@ MonoBehaviour:
       Data4: -246639466
     Path: event:/Enemies/SwordEnemyWindup1
   gravityStrength: 1
+  knockbackForce: 1
+  hitStunDuration: 0.2
   minAngle: 70
 --- !u!1 &2730517891970700899
 GameObject:
@@ -505,6 +507,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0
 --- !u!1 &6236935610403695338
 GameObject:
   m_ObjectHideFlags: 0
@@ -644,6 +647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0
 --- !u!1 &7460363954080392454
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,6 +731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 1
+  ignoreAttckImmunity: 0
 --- !u!1 &7557694911020555301
 GameObject:
   m_ObjectHideFlags: 0

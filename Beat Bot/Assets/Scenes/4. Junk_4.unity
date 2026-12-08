@@ -228357,68 +228357,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 865314070}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &753125971
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2037072987}
-    m_Modifications:
-    - target: {fileID: 515066336349303858, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_Name
-      value: HealthItemTemplate (14)
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 36.81994
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -5.0648265
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.042927533
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
---- !u!4 &753125972 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 9119625962449328913, guid: c76187dbd19e8f14d84f28710959da11, type: 3}
-  m_PrefabInstance: {fileID: 753125971}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &849230403
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -229838,9 +229776,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 313218866044974280, guid: c64fcbe5c826f3e4984d049a04021549, type: 3}
+      propertyPath: checkpointID
+      value: Junk-4
+      objectReference: {fileID: 0}
     - target: {fileID: 782565570454999859, guid: c64fcbe5c826f3e4984d049a04021549, type: 3}
       propertyPath: m_Name
-      value: Checkpoint_ExampleText
+      value: Checkpoint_Junk-4
       objectReference: {fileID: 0}
     - target: {fileID: 1019798119928538176, guid: c64fcbe5c826f3e4984d049a04021549, type: 3}
       propertyPath: m_Enabled
@@ -230298,6 +230240,10 @@ PrefabInstance:
       propertyPath: m_GravityScale
       value: 1.6
       objectReference: {fileID: 0}
+    - target: {fileID: 2739579165946533811, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3522677081571472716, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -17.8
@@ -230329,6 +230275,10 @@ PrefabInstance:
     - target: {fileID: 4414864194674337951, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: healthPerUpgrade
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4414864194674337951, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
+      propertyPath: takeDamageCooldown
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6893667912703774665, guid: e1abc87cdafc0824a835442c77e86e3b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -230626,7 +230576,6 @@ Transform:
   - {fileID: 1450134201}
   - {fileID: 949708786}
   - {fileID: 2105589471}
-  - {fileID: 753125972}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2086380996
