@@ -9,6 +9,11 @@ public class WeaponManager : MonoBehaviour
     [SerializeField] private InputActionReference swapWeapon2;
     [SerializeField] private PlayerCombat playerCombat;
 
+    private void Start()
+    {
+        currentWeapon = (WeaponType)PlayerPrefs.GetInt("CurrentWeapon", 0);
+    }
+
     private void Update()
     {
         if(PauseMenu.BlockGameplayInput)
@@ -26,6 +31,8 @@ public class WeaponManager : MonoBehaviour
                 
             }
             currentWeapon = (WeaponType)nextWeapon;
+            PlayerPrefs.SetInt("CurrentWeapon", (int)currentWeapon);
+            PlayerPrefs.Save();
             playerCombat.ResetCombo();
             Debug.Log("Current Weapon: " + currentWeapon);
        }
@@ -38,6 +45,8 @@ public class WeaponManager : MonoBehaviour
                 previousWeapon = 2;
             }
             currentWeapon = (WeaponType)previousWeapon;
+            PlayerPrefs.SetInt("CurrentWeapon", (int)currentWeapon);
+            PlayerPrefs.Save();
             playerCombat.ResetCombo();
             Debug.Log("Current Weapon: " + currentWeapon);
        }
