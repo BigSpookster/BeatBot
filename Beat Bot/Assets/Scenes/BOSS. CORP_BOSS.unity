@@ -63073,7 +63073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3171872102137142925, guid: 8d774f42003a38944819562710aa5621, type: 3}
       propertyPath: <MaxHealth>k__BackingField
-      value: 1
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8349307768102972740, guid: 8d774f42003a38944819562710aa5621, type: 3}
       propertyPath: m_Name
