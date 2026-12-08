@@ -33,8 +33,9 @@ public class PauseMenu : MonoBehaviour
 
     private static int resumeFrame = -1;
 
-    public static bool BlockGameplayInput =>
-        IsPaused || Time.frameCount == resumeFrame;
+    public static bool BlockGameplayInput => IsPaused || Time.frameCount == resumeFrame;
+
+    private bool pauseBlocked = false;
 
     private void OnEnable()
     {
@@ -70,6 +71,12 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
+        // Check if game shouldn't be paused (Like during deathscreen)
+        if (pauseBlocked)
+        {
+            return;
+        }
+ 
         // Open or close menus using ESC or Options.
         if (pauseInput.action.WasPressedThisFrame())
         {
@@ -204,6 +211,11 @@ public class PauseMenu : MonoBehaviour
 
     public void OpenPauseMenu()
     {
+        if (pauseBlocked)
+        {
+            return;
+        }
+
         IsPaused = true;
 
         // Hide health bar when pausing
@@ -218,5 +230,16 @@ public class PauseMenu : MonoBehaviour
         container.SetActive(true);
 
         SelectMenuObject(resumeButton.gameObject);
+    }
+
+    public void BlockPausingForDeath()
+    {
+        pauseBlocked = true;
+
+        // Close the pause menu if it is already open.
+        if (IsPaused)
+        {
+            ResumeButton();
+        }
     }
 }
