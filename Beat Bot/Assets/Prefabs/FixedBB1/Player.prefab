@@ -338,7 +338,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 2.7
+  m_GravityScale: 1.6
   m_Material: {fileID: 6200000, guid: b6f9636429de8a5469ce60a82ca240a7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
