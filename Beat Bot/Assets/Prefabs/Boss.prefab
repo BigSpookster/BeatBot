@@ -797,7 +797,7 @@ MonoBehaviour:
   projectile2: {fileID: 1098029098455972247, guid: f54cc724e0e57064ea7f1ca7382cc6f1, type: 3}
   projectilePos1: {fileID: 2113001592261545918}
   projectilePos2: {fileID: 8559295567128699104}
-  minAngle: 60
+  minAngle: 45
 --- !u!1 &8573565583612804738
 GameObject:
   m_ObjectHideFlags: 0

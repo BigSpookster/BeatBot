@@ -14,6 +14,15 @@ public class DeathScreenUI : MonoBehaviour
     // Activate death screen
     public void ShowDeathScreen()
     {
+        // Find pause menu object
+        PauseMenu pauseMenu = FindFirstObjectByType<PauseMenu>();
+
+        // Prevent pasuing during death screen
+        if (pauseMenu != null)
+        {
+            pauseMenu.BlockPausingForDeath();
+        }
+
         // Turn death screen obkject on and set opacity to 0.
         deathScreen.SetActive(true);
         deathText.alpha = 0f;
